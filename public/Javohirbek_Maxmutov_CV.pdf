@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3965 >>
+stream
+BT /F2 20 Tf 0.04 0.04 0.04 rg 1 0 0 1 52 785 Tm (JAVOHIRBEK MAXMUTOV) Tj ET
+BT /F2 11.5 Tf 0.25 0.25 0.25 rg 1 0 0 1 52 767 Tm (Full-Stack Development Student & Junior Data Analyst) Tj ET
+BT /F1 9.2 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 752 Tm (Tashkent, Uzbekistan  |  javohirbekandjam@gmail.com  |  https://javohirbek.me) Tj ET
+BT /F1 9.2 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 739 Tm (GitHub: github.com/javohirbek207  |  Telegram: @Javohirbek_Maxmutov) Tj ET
+0.85 0.85 0.87 RG 0.7 w 52 729 m 543 729 l S
+BT /F2 10 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 709 Tm (PROFILE SUMMARY) Tj ET
+0.85 0.85 0.87 RG 0.7 w 52 704 m 543 704 l S
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 691 Tm (2nd-year Full-Stack Development student at PDP University \(Tashkent\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 677 Tm (Hands-on practice with Python, JavaScript, and web fundamentals while continuing to learn) Tj ET
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 663 Tm (frontend and backend architecture. Pursuing Data Analytics with Python \(Pandas\), SQL,) Tj ET
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 649 Tm (Excel, and Power BI / DAX \(practiced on the supermarket_sales dataset\).) Tj ET
+BT /F2 10 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 625 Tm (EDUCATION) Tj ET
+0.85 0.85 0.87 RG 0.7 w 52 620 m 543 620 l S
+BT /F2 10.2 Tf 0.06 0.06 0.06 rg 1 0 0 1 52 607 Tm (PDP University - Full Stack Development \(2nd-Year Student\)) Tj ET
+BT /F1 9.5 Tf 0.3 0.3 0.3 rg 1 0 0 1 52 593 Tm (Tashkent, Uzbekistan  |  Coursework: Web Development, Databases, Software Fundamentals) Tj ET
+BT /F2 10 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 569 Tm (TECHNICAL SKILLS \(HONEST SELF-ASSESSMENT\)) Tj ET
+0.85 0.85 0.87 RG 0.7 w 52 564 m 543 564 l S
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 551 Tm (Solid Foundation:  Python, JavaScript, HTML & CSS / Tailwind CSS) Tj ET
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 537 Tm (Used in Practice:  Python \(Pandas\), Excel, SQL & PostgreSQL, React, Node.js, Express, Telegram Bot API) Tj ET
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 523 Tm (Currently Learning: Power BI & DAX \(supermarket_sales\), Backend Security & Validation, Applied Analytics) Tj ET
+BT /F2 10 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 499 Tm (STUDY & PRACTICE PROJECTS) Tj ET
+0.85 0.85 0.87 RG 0.7 w 52 494 m 543 494 l S
+BT /F2 10.2 Tf 0.06 0.06 0.06 rg 1 0 0 1 52 481 Tm (1. FocusAI \(Base44 Web Prototype\)) Tj ET
+BT /F1 9.4 Tf 0.25 0.25 0.25 rg 1 0 0 1 52 468 Tm (   Study planning workflow prototype hosted on Base44 \(prophetic-focus-ai-flow.base44.app\).) Tj ET
+BT /F1 9.4 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 455 Tm (   Role: Designed study-planning structure and UI workflow in Base44.) Tj ET
+BT /F2 10.2 Tf 0.06 0.06 0.06 rg 1 0 0 1 52 440 Tm (2. CareTrack Clinic MRMS \(Study Web Project\)) Tj ET
+BT /F1 9.4 Tf 0.25 0.25 0.25 rg 1 0 0 1 52 427 Tm (   Stack: JavaScript, Node.js, Express.js, PostgreSQL) Tj ET
+BT /F1 9.4 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 414 Tm (   Role: Built patient/appointment CRUD endpoints and relational PostgreSQL tables for clinic practice.) Tj ET
+BT /F2 10.2 Tf 0.06 0.06 0.06 rg 1 0 0 1 52 399 Tm (3. Telegram Automation Bot \(Practice Bot\)) Tj ET
+BT /F1 9.4 Tf 0.25 0.25 0.25 rg 1 0 0 1 52 386 Tm (   Stack: Node.js, Telegram Bot API) Tj ET
+BT /F1 9.4 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 373 Tm (   Role: Implemented command routing, interactive inline keyboards, and API message handling.) Tj ET
+BT /F2 10 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 349 Tm (CERTIFICATES) Tj ET
+0.85 0.85 0.87 RG 0.7 w 52 344 m 543 344 l S
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 331 Tm (- Anthropic: AI & Claude certificates \(multiple completions\)) Tj ET
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 317 Tm (- Google Ads: Digital Advertising & Google Ads certificates) Tj ET
+BT /F2 10 Tf 0.35 0.35 0.35 rg 1 0 0 1 52 293 Tm (LANGUAGES) Tj ET
+0.85 0.85 0.87 RG 0.7 w 52 288 m 543 288 l S
+BT /F1 9.8 Tf 0.15 0.15 0.15 rg 1 0 0 1 52 275 Tm (Uzbek \(Native\)  |  English \(Technical & Portfolio Communication\)) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4413
+%%EOF

@@ -1,12 +1,13 @@
 {
-  "name": "javohirbek-portfolio",
+  "name": "@test/javohirbek-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:contact": "node scripts/test-contact.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.3",
@@ -25,5 +26,10 @@
     "tailwindcss": "^3.4.14",
     "typescript": "^5.6.3",
     "vite": "^5.4.9"
-  }
+  },
+  "description": "Personal portfolio of Javohirbek Maxmutov — Full-Stack Development student & Junior Data Analyst",
+  "main": "postcss.config.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

@@ -1,12 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Language } from '../types';
-import { portfolioContent } from '../data/portfolioData';
+import { portfolioContent, PortfolioLocaleContent } from '../data/portfolioData';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
-  t: typeof portfolioContent['uz'];
+  t: PortfolioLocaleContent;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -19,7 +19,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         return saved;
       }
     }
-    return 'en'; // Match default <html lang="en"> metadata for SEO & crawlers
+    return 'en'; // Matches default <html lang="en"> for crawlers and initial SSR
   });
 
   useEffect(() => {
@@ -27,7 +27,13 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       localStorage.setItem('jm_portfolio_lang', language);
     }
     if (typeof document !== 'undefined') {
+      const locale = portfolioContent[language];
       document.documentElement.lang = language;
+      document.title = locale.meta.title;
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) {
+        descMeta.setAttribute('content', locale.meta.description);
+      }
     }
   }, [language]);
 
@@ -36,7 +42,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const toggleLanguage = () => {
-    setLanguageState(prev => (prev === 'uz' ? 'en' : 'uz'));
+    setLanguageState((prev) => (prev === 'uz' ? 'en' : 'uz'));
   };
 
   const t = portfolioContent[language];
