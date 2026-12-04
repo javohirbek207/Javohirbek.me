@@ -53,6 +53,8 @@ export const Contact: React.FC = () => {
         return errs.rateLimited;
       case 'SERVER_NOT_CONFIGURED':
         return errs.notConfigured;
+      case 'EMAIL_ACTIVATION_NEEDED':
+        return errs.activationNeeded;
       default:
         return errs.generic;
     }
@@ -109,6 +111,42 @@ export const Contact: React.FC = () => {
           website: formData.website,
         }),
       });
+
+      // If static hosting has no serverless /api/contact (404/405), fall back to FormSubmit -> Gmail
+      if (response.status === 404 || response.status === 405) {
+        if (formData.website.trim().length > 0) {
+          setIsSubmitted(true);
+          setFormData({ name: '', email: '', message: '', website: '' });
+          return;
+        }
+
+        const fsRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(contactInfo.email)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            message: trimmedMessage,
+            _subject: `Portfolio message from ${trimmedName}`,
+            _replyto: trimmedEmail,
+            _template: 'table',
+          }),
+        });
+        const fsPayload = await fsRes.json().catch(() => ({}));
+        const fsSuccess = fsRes.ok && (fsPayload?.success === true || fsPayload?.success === 'true');
+        if (fsSuccess) {
+          setIsSubmitted(true);
+          setFormData({ name: '', email: '', message: '', website: '' });
+        } else {
+          const needsActivation =
+            typeof fsPayload?.message === 'string' && /activat/i.test(fsPayload.message);
+          setErrorMessage(needsActivation ? errs.activationNeeded : errs.generic);
+        }
+        return;
+      }
 
       const payload = await response.json().catch(() => ({}));
 

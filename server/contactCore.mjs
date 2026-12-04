@@ -250,8 +250,10 @@ export async function processContactSubmission({
 
   const hasTelegram = Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID);
   const hasResend = Boolean(env.RESEND_API_KEY);
+  const allowFormSubmit = env.DISABLE_FORMSUBMIT !== 'true';
+  const toEmail = env.CONTACT_TO_EMAIL || 'javohirbekandjam@gmail.com';
 
-  if (!hasTelegram && !hasResend) {
+  if (!hasTelegram && !hasResend && !allowFormSubmit) {
     return {
       status: 503,
       headers: corsHeaders,
@@ -306,7 +308,6 @@ export async function processContactSubmission({
   }
 
   if (hasResend) {
-    const toEmail = env.CONTACT_TO_EMAIL || 'javohirbekandjam@gmail.com';
     const fromEmail = env.RESEND_FROM_EMAIL || 'Portfolio <onboarding@resend.dev>';
     const resendBase = env.RESEND_API_BASE || 'https://api.resend.com';
 
@@ -335,6 +336,47 @@ export async function processContactSubmission({
     if (emailRes.ok) {
       deliveredVia.push('resend');
     }
+  }
+
+  // Zero-config email fallback: forward sanitized payload to FormSubmit -> Gmail
+  if (!hasResend && !hasTelegram && allowFormSubmit) {
+    const formSubmitBase = env.FORMSUBMIT_API_BASE || 'https://formsubmit.co';
+    const fsRes = await fetchImpl(`${formSubmitBase}/ajax/${encodeURIComponent(toEmail)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Origin': 'https://javohirbek.me',
+        'Referer': 'https://javohirbek.me/',
+      },
+      body: JSON.stringify({
+        name: safeName,
+        email: safeEmail,
+        message: safeMessage,
+        _subject: `Portfolio message from ${safeName}`,
+        _replyto: email,
+        _template: 'table',
+      }),
+    });
+
+    const fsJson = await fsRes.json().catch(() => ({}));
+    const isSuccess = fsRes.ok && (fsJson?.success === true || fsJson?.success === 'true');
+    if (!isSuccess) {
+      const needsActivation =
+        typeof fsJson?.message === 'string' && /activat/i.test(fsJson.message);
+      return {
+        status: 502,
+        headers: corsHeaders,
+        body: {
+          ok: false,
+          code: needsActivation ? 'EMAIL_ACTIVATION_NEEDED' : 'DELIVERY_FAILED',
+          error: needsActivation
+            ? 'Email form activation link was sent to your Gmail. Please confirm it once.'
+            : 'Failed to send email.',
+        },
+      };
+    }
+    deliveredVia.push('formsubmit');
   }
 
   return {

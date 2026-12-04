@@ -112,6 +112,7 @@ export interface PortfolioLocaleContent {
         messageMax: string;
         rateLimited: string;
         notConfigured: string;
+        activationNeeded: string;
         generic: string;
       };
     };
@@ -383,7 +384,7 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
         charCountSuffix: 'belgi',
         sendBtn: 'Yuborish',
         sending: 'Yuborilmoqda...',
-        successMsg: 'Rahmat! Xabaringiz qabul qilindi va Telegram orqali yuborildi.',
+        successMsg: 'Rahmat! Xabaringiz elektron pochta (javohirbekandjam@gmail.com) orqali yuborildi.',
         sendAnother: 'Yana xabar yuborish',
         errors: {
           required: 'Iltimos, ism, email va xabar maydonlarini to‘ldiring.',
@@ -393,7 +394,9 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
           messageMax: 'Xabar matni 1000 ta belgidan oshmasligi kerak.',
           rateLimited: 'Juda ko‘p so‘rov yuborildi. Iltimos, biroz kutib qayta urinib ko‘ring.',
           notConfigured:
-            'Serverda Telegram/Email kalitlari (.env) hali sozlanmagan. Iltimos, to‘g‘ridan-to‘g‘ri Telegram yoki Email orqali bog‘laning.',
+            'Serverda email/Telegram sozlamalari yoqilmagan. Iltimos, to‘g‘ridan-to‘g‘ri Telegram yoki Email orqali bog‘laning.',
+          activationNeeded:
+            'FormSubmit tasdiqlash xati javohirbekandjam@gmail.com ga yuborildi — iltimos bir marta tasdiqlang.',
           generic:
             'Xabar yuborishda xatolik yuz berdi. Iltimos, to‘g‘ridan-to‘g‘ri Telegram yoki Email orqali yozing.',
         },
@@ -664,7 +667,7 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
         charCountSuffix: 'chars',
         sendBtn: 'Send Message',
         sending: 'Sending...',
-        successMsg: 'Thank you! Your message has been received and forwarded.',
+        successMsg: 'Thank you! Your message has been sent to javohirbekandjam@gmail.com.',
         sendAnother: 'Send another message',
         errors: {
           required: 'Please fill out your name, email, and message.',
@@ -674,7 +677,9 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
           messageMax: 'Message cannot exceed 1000 characters.',
           rateLimited: 'Too many requests sent. Please wait a bit and try again.',
           notConfigured:
-            'Contact server keys (.env) are not configured yet. Please reach out directly via Telegram or Email.',
+            'Contact delivery is not configured yet. Please reach out directly via Telegram or Email.',
+          activationNeeded:
+            'FormSubmit confirmation email was sent to javohirbekandjam@gmail.com — please activate it once.',
           generic: 'Failed to send message. Please contact directly via Telegram or Email.',
         },
       },

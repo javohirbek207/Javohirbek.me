@@ -206,19 +206,53 @@ const baseEnv = {
   console.log('[PASS] 9. IP Rate limit triggered on 6th rapid request (429 RATE_LIMITED)');
 }
 
-// 10. Unconfigured env returns clean 503
+// 10. All delivery channels disabled returns clean 503
 {
   const res = await processContactSubmission({
     method: 'POST',
     headers: { origin: 'https://javohirbek.me' },
     body: { name: 'Ali', email: 'ali@example.com', message: 'Testing missing server config.' },
-    env: { NODE_ENV: 'production' },
+    env: { NODE_ENV: 'production', DISABLE_FORMSUBMIT: 'true' },
     fetchImpl: mockTelegramFetch,
     rateStore: new Map(),
   });
   assert.equal(res.status, 503);
   assert.equal(res.body.code, 'SERVER_NOT_CONFIGURED');
-  console.log('[PASS] 10. Missing env tokens returns 503 SERVER_NOT_CONFIGURED');
+  console.log('[PASS] 10. Disabled channels returns 503 SERVER_NOT_CONFIGURED');
 }
 
-console.log('\nAll 10 contact backend security & validation tests PASSED.');
+// 11. Zero-config default delivers to Gmail via FormSubmit
+{
+  const formSubmitCalls = [];
+  const mockFormSubmitFetch = async (url, options) => {
+    formSubmitCalls.push({ url, body: JSON.parse(options?.body || '{}') });
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return { success: 'true', message: 'The form was submitted successfully.' };
+      },
+    };
+  };
+
+  const res = await processContactSubmission({
+    method: 'POST',
+    headers: { origin: 'https://javohirbek.me' },
+    body: {
+      name: 'Sardor',
+      email: 'sardor@example.com',
+      message: 'Assalomu alaykum! Email orqali bog‘lanmoqchiman.',
+    },
+    env: { NODE_ENV: 'production' },
+    fetchImpl: mockFormSubmitFetch,
+    rateStore: new Map(),
+  });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.ok, true);
+  assert.deepEqual(res.body.deliveredVia, ['formsubmit']);
+  assert.equal(formSubmitCalls.length, 1);
+  assert.match(formSubmitCalls[0].url, /javohirbekandjam%40gmail\.com/);
+  console.log('[PASS] 11. Zero-config default forwards sanitized message to FormSubmit -> Gmail');
+}
+
+console.log('\nAll 11 contact backend security & validation tests PASSED.');
