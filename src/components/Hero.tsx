@@ -43,6 +43,7 @@ export const Hero: React.FC = () => {
               <h1 className="font-sans font-black tracking-tighter leading-[0.88] text-zinc-950 text-[clamp(2.8rem,10.5vw,7.8rem)] uppercase text-center w-full">
                 {t.hero.headlineLine1}
               </h1>
+              {' '}
               <p className="font-sans font-extrabold tracking-tighter leading-[0.92] text-[clamp(2rem,7.8vw,5.8rem)] text-stroke-title uppercase text-center w-full mt-1 sm:mt-2">
                 {t.hero.headlineLine2}
               </p>
@@ -58,6 +59,7 @@ export const Hero: React.FC = () => {
               <span className="font-sans font-black tracking-tighter leading-[0.88] text-stroke-white text-[clamp(2.8rem,10.5vw,7.8rem)] uppercase text-center w-full">
                 {t.hero.headlineLine1}
               </span>
+              {' '}
               <span className="font-sans font-extrabold tracking-tighter leading-[0.92] text-[clamp(2rem,7.8vw,5.8rem)] text-stroke-white uppercase text-center w-full mt-1 sm:mt-2 opacity-75">
                 {t.hero.headlineLine2}
               </span>

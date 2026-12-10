@@ -19,6 +19,13 @@ export const contactInfo = {
   locationEn: 'Tashkent, Uzbekistan',
 };
 
+// TODO: Replace these constants with your actual repository & certificate URLs
+export const CARETRACK_REPO_URL = contactInfo.github;
+export const TELEGRAM_BOT_REPO_URL = contactInfo.github;
+
+export const ANTHROPIC_CERT_URL_1 = 'ANTHROPIC_CERT_URL_1';
+export const GOOGLE_ADS_CERT_URL_1 = 'GOOGLE_ADS_CERT_URL_1';
+
 export interface PortfolioLocaleContent {
   meta: {
     title: string;
@@ -70,8 +77,7 @@ export interface PortfolioLocaleContent {
     contributionLabel: string;
     previewLabel: string;
     viewDemo: string;
-    viewGithubRepo: string;
-    viewGithubProfile: string;
+    viewCode: string;
     items: ProjectItem[];
   };
   educationSection: {
@@ -129,9 +135,9 @@ export interface PortfolioLocaleContent {
 export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
   uz: {
     meta: {
-      title: 'Javohirbek Maxmutov — Full-Stack talaba (o‘rganmoqda) va Data Analyst (boshlang‘ich)',
+      title: 'Javohirbek Maxmutov — Creator va Data Analytics talabasi',
       description:
-        'Javohirbek Maxmutov portfoliosi — PDP University 2-kurs Full-Stack talabasi va boshlang‘ich Data Analyst. Python (Pandas), SQL, Power BI/DAX, JavaScript va o‘quv loyihalar.',
+        'Javohirbek Maxmutov portfoliosi — Creator va Data Analytics talabasi. PDP University Full Stack Development 2-kurs talabasi, Python (Pandas), SQL, Power BI/DAX va veb-dasturlash.',
     },
     nav: {
       skipToContent: 'Asosiy kontentga o‘tish',
@@ -150,11 +156,11 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
     hero: {
       badge: 'PDP University • 2-kurs talabasi • Toshkent',
       intro: 'Salom, men Javohirbek Maxmutovman',
-      headlineLine1: 'Full-Stack',
+      headlineLine1: 'Creator',
       headlineLine2: '& Data Analyst',
-      positionLine: 'Full-Stack talaba (o‘rganmoqda) va Data Analyst (boshlang‘ich / junior)',
+      positionLine: 'Creator va Data Analytics talabasi',
       description:
-        'PDP University’da Full-Stack yo‘nalishida 2-kursda o‘qiyman. Python, JavaScript hamda ma’lumotlar tahlili (Pandas, SQL, Excel, Power BI/DAX) bo‘yicha amaliy mashg‘ulotlar va o‘quv loyihalari ustida ishlayapman.',
+        'PDP University’da Full Stack Development yo‘nalishida 2-kursda o‘qiyman. Python, JavaScript hamda ma’lumotlar tahlili (Pandas, SQL, Excel, Power BI/DAX) bo‘yicha amaliy mashg‘ulotlar va o‘quv loyihalari ustida ishlayapman.',
       btnPrimary: 'Loyihalarni ko‘rish',
       btnSecondary: 'Xabar yuborish',
       btnCv: 'CV yuklab olish (PDF)',
@@ -162,11 +168,11 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
     },
     about: {
       tag: 'Men haqimda',
-      title: 'O‘rganish, amaliyot va halol rivojlanish',
+      title: 'O‘rganish, amaliyot va rivojlanish',
       description:
-        'Men Javohirbek Maxmutovman, Toshkentdagi PDP University’da Full-Stack Development yo‘nalishi 2-kurs talabasiman. Python va JavaScript bo‘yicha amaliy tajribam bor, lekin frontend va backend arxitekturasi bo‘yicha bilimlarim hali shakllanish va o‘qish jarayonida. Shu bilan birga Data Analyst yo‘nalishida Python (Pandas), SQL, Excel va Power BI/DAX (supermarket_sales datasetida amaliyot) bilan ishlab, boshlang‘ich darajadan mustahkam poydevor qurayapman.',
+        'Men Javohirbek Maxmutovman, Toshkentdagi PDP University’da Full Stack Development yo‘nalishi 2-kurs talabasiman. Python va JavaScript bo‘yicha amaliy tajribam bor, frontend va backend arxitekturasi bo‘yicha bilimlarim esa o‘qish jarayonida shakllanmoqda. Shu bilan birga Data Analytics yo‘nalishida Python (Pandas), SQL, Excel va Power BI/DAX (supermarket_sales datasetida amaliyot) bilan ishlab kelmoqdaman.',
       details: [
-        { label: 'Pozitsiya', value: 'Full-Stack talaba (o‘rganmoqda) & Data Analyst (boshlang‘ich)' },
+        { label: 'Pozitsiya', value: 'Creator va Data Analytics talabasi' },
         { label: 'Ta’lim', value: 'PDP University — Full Stack Development, 2-kurs' },
         { label: 'Amaliyot dataseti', value: 'supermarket_sales (Pandas, Excel, Power BI / DAX)' },
         { label: 'Joylashuv', value: 'Toshkent, O‘zbekiston • Stajirovka / o‘quv loyihalarga ochiq' },
@@ -174,8 +180,8 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
     },
     skills: {
       tag: 'Ko‘nikmalar',
-      title: 'Texnologiyalar va haqiqiy daraja',
-      subtitle: 'Har bir vosita bo‘rttirishsiz, hozirgi amaliy darajamga qarab 3 toifaga ajratilgan.',
+      title: 'Texnologiyalar va tajriba',
+      subtitle: 'Texnologiyalar amaliyotda qanchalik qo‘llaganim bo‘yicha guruhlangan.',
       note: 'Eslatma: Frontend, backend va ma’lumotlar tahlili bo‘yicha chuqurlashish davom etmoqda.',
       tiers: [
         {
@@ -248,12 +254,11 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
     projects: {
       tag: 'Portfolio',
       title: 'O‘quv va amaliy loyihalar',
-      subtitle: 'Har bir loyiha qaysi bosqichda ekani va aynan qaysi qismini o‘zim bajarganim ko‘rsatilgan.',
+      subtitle: 'O‘qish davomida qilgan loyihalarim va har biridagi hissam.',
       contributionLabel: 'Men bajargan qism:',
       previewLabel: 'Loyiha tuzilmasi / Ko‘rinishi',
       viewDemo: 'Jonli demo',
-      viewGithubRepo: 'GitHub Repo',
-      viewGithubProfile: 'GitHub Profil',
+      viewCode: 'Kodni ko‘rish',
       items: [
         {
           id: 'focusai',
@@ -269,7 +274,6 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
             'Izoh: Ilova Base44 veb-platformasida prototip sifatida yaratilgan (alohida Python backend emas).',
           technologies: ['Base44', 'Web Prototype', 'UI/UX Flow'],
           repoUrl: undefined,
-          repoIsProfileFallback: true,
           readmeStatus: 'Base44’da yaratilgan — alohida GitHub repo keyin yuklanadi',
           demoUrl: 'https://prophetic-focus-ai-flow.base44.app/',
           isDemoAvailable: true,
@@ -291,8 +295,7 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
             'PostgreSQL jadvallari (bemorlar/qabullar) tuzilmasini va Express.js orqali asosiy CRUD API endpointlarini yozdim.',
           stackNote: 'Lokal o‘quv loyihasi — jonli serverga joylanmagan, kod GitHub’ga tayyorlanmoqda.',
           technologies: ['JavaScript', 'Node.js', 'Express.js', 'PostgreSQL'],
-          repoUrl: 'https://github.com/javohirbek207',
-          repoIsProfileFallback: true,
+          repoUrl: CARETRACK_REPO_URL || contactInfo.github,
           readmeStatus: 'Alohida repo va README havolasi tez orada qo‘shiladi',
           demoUrl: undefined,
           isDemoAvailable: false,
@@ -314,8 +317,7 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
             'Buyruqlar marshrutizatsiyasi, inline klaviatura tugmalari va Telegram Bot API so‘rovlarini o‘zim yozdim.',
           stackNote: 'Amaliyot loyihasi — repo havolasi va README hujjati qo‘shilishi kutilmoqda.',
           technologies: ['Node.js', 'JavaScript', 'Telegram Bot API'],
-          repoUrl: 'https://github.com/javohirbek207',
-          repoIsProfileFallback: true,
+          repoUrl: TELEGRAM_BOT_REPO_URL || contactInfo.github,
           readmeStatus: 'Alohida repo va README havolasi tez orada qo‘shiladi',
           demoUrl: undefined,
           isDemoAvailable: false,
@@ -323,6 +325,29 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
             '/start va menyu komandalarini boshqarish',
             'Inline tugmalar va callback javoblar',
             'Node.js orqali API bilan ishlash amaliyoti',
+          ],
+        },
+        {
+          id: 'creator-ai-video',
+          title: 'Creator AI Video',
+          category: 'AI Video Kontent (Telegram)',
+          categoryKey: 'content',
+          tagline: 'AI Video Kontent (Telegram)',
+          description:
+            'Telegram kanalimda e’lon qilinadigan sun’iy intellekt yordamida yaratilgan qisqa video kontent.',
+          // TODO: edit contribution text
+          myContribution:
+            'Telegram kanali uchun qisqa AI video kontent yaratish va joylash.',
+          technologies: ['AI Video', 'Content Creation', 'Telegram'],
+          repoUrl: undefined,
+          readmeStatus: 'Telegram: @NEW_GOAT',
+          demoUrl: 'https://t.me/NEW_GOAT',
+          demoLabel: 'Telegram @NEW_GOAT',
+          isDemoAvailable: true,
+          previewHighlights: [
+            'Qisqa AI video formati',
+            'Telegramda joylanadi (@NEW_GOAT)',
+            'Davomiy kontent turkumi',
           ],
         },
       ],
@@ -355,14 +380,18 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
           title: 'Anthropic sertifikatlari (bir nechta)',
           description:
             'Claude va sun’iy intellekt vositalaridan amaliy foydalanish hamda prompt yozish asoslari bo‘yicha yakunlangan kurs sertifikatlari.',
-          statusNote: 'Tasdiqlangan kurs yakuni • Havola so‘rov bo‘yicha',
+          credentials: [
+            { label: 'Sertifikatni ko‘rish', url: ANTHROPIC_CERT_URL_1 },
+          ],
         },
         {
           issuer: 'Google',
           title: 'Google Ads sertifikatlari (bir nechta)',
           description:
             'Raqamli reklama, kampaniyalarni sozlash va reklama ko‘rsatkichlarini tahlil qilish bo‘yicha olingan sertifikatlar.',
-          statusNote: 'Google Skillshop yo‘nalishi • Havola so‘rov bo‘yicha',
+          credentials: [
+            { label: 'Sertifikatni ko‘rish', url: GOOGLE_ADS_CERT_URL_1 },
+          ],
         },
       ],
     },
@@ -403,7 +432,7 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
       },
     },
     footer: {
-      role: 'Full-Stack talaba & Boshlang‘ich Data Analyst',
+      role: 'Creator va Data Analytics talabasi',
       topBtn: 'Yuqoriga',
       topAria: 'Sahifa yuqorisiga qaytish',
       rights: 'Barcha huquqlar himoyalangan.',
@@ -412,9 +441,9 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
   },
   en: {
     meta: {
-      title: 'Javohirbek Maxmutov — Full-Stack Student (Learning) & Junior Data Analyst',
+      title: 'Javohirbek Maxmutov — Creator & Data Analytics Student',
       description:
-        'Portfolio of Javohirbek Maxmutov — 2nd-year Full-Stack Development student at PDP University and Junior Data Analyst practicing Python (Pandas), SQL, Excel, Power BI/DAX, and web development.',
+        'Portfolio of Javohirbek Maxmutov — Creator & Data Analytics Student. 2nd-year Full Stack Development student at PDP University practicing Python (Pandas), SQL, Excel, Power BI/DAX, and web development.',
     },
     nav: {
       skipToContent: 'Skip to main content',
@@ -433,11 +462,11 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
     hero: {
       badge: 'PDP University • 2nd-Year Student • Tashkent',
       intro: "Hi, I'm Javohirbek Maxmutov",
-      headlineLine1: 'Full-Stack',
+      headlineLine1: 'Creator',
       headlineLine2: '& Data Analyst',
-      positionLine: 'Full-Stack Student (Learning) & Junior Data Analyst',
+      positionLine: 'Creator & Data Analytics Student',
       description:
-        '2nd-year Full-Stack Development student at PDP University. I have practical experience with Python and JavaScript while continuing to learn frontend and backend development, alongside Data Analytics with Pandas, SQL, Excel, and Power BI/DAX.',
+        '2nd-year Full Stack Development student at PDP University. I have practical experience with Python and JavaScript while continuing to learn frontend and backend development, alongside Data Analytics with Pandas, SQL, Excel, and Power BI/DAX.',
       btnPrimary: 'View Projects',
       btnSecondary: 'Send a Message',
       btnCv: 'Download CV (PDF)',
@@ -447,9 +476,9 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
       tag: 'About',
       title: 'Learning, practice, and steady growth',
       description:
-        'I am Javohirbek Maxmutov, a 2nd-year Full-Stack Development student at PDP University in Tashkent, Uzbekistan. I have hands-on practice with Python, JavaScript, and web fundamentals, while my frontend and backend skills are still developing as part of my studies. On the Data Analytics path, I am building practical skills with Python (Pandas), SQL, Excel, and Power BI/DAX using datasets like supermarket_sales.',
+        'I am Javohirbek Maxmutov, a 2nd-year Full Stack Development student at PDP University in Tashkent, Uzbekistan. I have hands-on practice with Python, JavaScript, and web fundamentals, while my frontend and backend skills are still developing as part of my studies. On the Data Analytics path, I am building practical skills with Python (Pandas), SQL, Excel, and Power BI/DAX using datasets like supermarket_sales.',
       details: [
-        { label: 'Position', value: 'Full-Stack Student (Learning) & Junior Data Analyst' },
+        { label: 'Position', value: 'Creator & Data Analytics Student' },
         { label: 'Education', value: 'PDP University — Full Stack Development, 2nd Year' },
         { label: 'Practice Dataset', value: 'supermarket_sales (Pandas, Excel, Power BI / DAX)' },
         { label: 'Location', value: 'Tashkent, Uzbekistan • Open to internships & study projects' },
@@ -457,8 +486,8 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
     },
     skills: {
       tag: 'Skills',
-      title: 'Tech Stack & Honest Level',
-      subtitle: 'Organized clearly into 3 realistic tiers without exaggeration.',
+      title: 'Tech Stack & Experience',
+      subtitle: 'Technologies grouped by how much I have used them.',
       note: 'Note: Actively learning deeper frontend, backend, and analytical practices at university and through datasets.',
       tiers: [
         {
@@ -522,7 +551,7 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
             },
             {
               name: 'Applied Data Analytics',
-              description: 'Turning exploratory analysis into clear, honest business takeaways.',
+              description: 'Turning exploratory analysis into clear, practical business takeaways.',
             },
           ],
         },
@@ -531,12 +560,11 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
     projects: {
       tag: 'Portfolio',
       title: 'Study & Practice Projects',
-      subtitle: 'Each project transparently shows its current status and the exact part I worked on.',
+      subtitle: 'Projects I built while studying, with my part in each.',
       contributionLabel: 'My contribution:',
       previewLabel: 'Project Overview / Structure',
       viewDemo: 'Live Demo',
-      viewGithubRepo: 'GitHub Repo',
-      viewGithubProfile: 'GitHub Profile',
+      viewCode: 'View Code',
       items: [
         {
           id: 'focusai',
@@ -552,7 +580,6 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
             'Note: Built and hosted on Base44 as an interactive web prototype (not a separate Python backend).',
           technologies: ['Base44', 'Web Prototype', 'UI/UX Flow'],
           repoUrl: undefined,
-          repoIsProfileFallback: true,
           readmeStatus: 'Built on Base44 — dedicated GitHub repository to be added later',
           demoUrl: 'https://prophetic-focus-ai-flow.base44.app/',
           isDemoAvailable: true,
@@ -574,8 +601,7 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
             'Created PostgreSQL table schemas (patients & appointments) and wrote basic Express.js CRUD API routes.',
           stackNote: 'Local study project — not deployed publicly; dedicated repository is being prepared.',
           technologies: ['JavaScript', 'Node.js', 'Express.js', 'PostgreSQL'],
-          repoUrl: 'https://github.com/javohirbek207',
-          repoIsProfileFallback: true,
+          repoUrl: CARETRACK_REPO_URL || contactInfo.github,
           readmeStatus: 'Dedicated repository & README link coming soon',
           demoUrl: undefined,
           isDemoAvailable: false,
@@ -597,8 +623,7 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
             'Implemented command handlers, inline keyboard callbacks, and Telegram Bot API integration.',
           stackNote: 'Practice project — dedicated repository link and README are being organized.',
           technologies: ['Node.js', 'JavaScript', 'Telegram Bot API'],
-          repoUrl: 'https://github.com/javohirbek207',
-          repoIsProfileFallback: true,
+          repoUrl: TELEGRAM_BOT_REPO_URL || contactInfo.github,
           readmeStatus: 'Dedicated repository & README link coming soon',
           demoUrl: undefined,
           isDemoAvailable: false,
@@ -606,6 +631,29 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
             '/start & menu command routing',
             'Inline keyboard interactions',
             'Node.js API request handling practice',
+          ],
+        },
+        {
+          id: 'creator-ai-video',
+          title: 'Creator AI Video',
+          category: 'AI Video Content (Telegram)',
+          categoryKey: 'content',
+          tagline: 'AI Video Content (Telegram)',
+          description:
+            'AI-generated short video content published on my Telegram channel.',
+          // TODO: edit contribution text
+          myContribution:
+            'Creating and publishing short AI video content for the Telegram channel.',
+          technologies: ['AI Video', 'Content Creation', 'Telegram'],
+          repoUrl: undefined,
+          readmeStatus: 'Telegram: @NEW_GOAT',
+          demoUrl: 'https://t.me/NEW_GOAT',
+          demoLabel: 'Telegram @NEW_GOAT',
+          isDemoAvailable: true,
+          previewHighlights: [
+            'Short-form AI video format',
+            'Published on Telegram (@NEW_GOAT)',
+            'Ongoing content series',
           ],
         },
       ],
@@ -638,14 +686,18 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
           title: 'Anthropic Certificates (Multiple)',
           description:
             'Completed courses covering practical use of Claude, AI workflows, and prompt engineering fundamentals.',
-          statusNote: 'Completed certificates • Credential links available on request',
+          credentials: [
+            { label: 'View credential', url: ANTHROPIC_CERT_URL_1 },
+          ],
         },
         {
           issuer: 'Google',
           title: 'Google Ads Certificates (Multiple)',
           description:
             'Completed training covering digital advertising fundamentals, campaign setup, and performance metrics.',
-          statusNote: 'Google Ads certification track • Credential links available on request',
+          credentials: [
+            { label: 'View credential', url: GOOGLE_ADS_CERT_URL_1 },
+          ],
         },
       ],
     },
@@ -685,7 +737,7 @@ export const portfolioContent: Record<Language, PortfolioLocaleContent> = {
       },
     },
     footer: {
-      role: 'Full-Stack Student & Junior Data Analyst',
+      role: 'Creator & Data Analytics Student',
       topBtn: 'Top',
       topAria: 'Scroll back to top',
       rights: 'All rights reserved.',

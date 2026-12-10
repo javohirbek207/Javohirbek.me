@@ -45,7 +45,7 @@ export const Projects: React.FC = () => {
                       rel="noopener noreferrer"
                       className="btn-dark text-xs font-medium px-4 py-2 inline-flex items-center gap-1.5 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 active:scale-95"
                     >
-                      <span>{t.projects.viewDemo}</span>
+                      <span>{project.demoLabel || t.projects.viewDemo}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -58,11 +58,7 @@ export const Projects: React.FC = () => {
                       className="btn-outline text-xs font-medium px-3.5 py-2 inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 active:scale-95"
                     >
                       <Github className="w-3.5 h-3.5" />
-                      <span>
-                        {project.repoIsProfileFallback
-                          ? t.projects.viewGithubProfile
-                          : t.projects.viewGithubRepo}
-                      </span>
+                      <span>{t.projects.viewCode}</span>
                     </a>
                   )}
                 </div>

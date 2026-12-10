@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { contactInfo } from '../data/portfolioData';
-import { GraduationCap, Award, FileDown, MapPin } from 'lucide-react';
+import { GraduationCap, Award, FileDown, MapPin, ArrowUpRight } from 'lucide-react';
 
 export const Education: React.FC = () => {
   const { t } = useLanguage();
@@ -113,9 +113,20 @@ export const Education: React.FC = () => {
                   </p>
                 </div>
 
-                <p className="text-[11px] font-mono text-zinc-600 pt-3 border-t border-zinc-200/70">
-                  {cert.statusNote}
-                </p>
+                <div className="pt-3 border-t border-zinc-200/70 flex flex-wrap gap-2">
+                  {cert.credentials.map((cred) => (
+                    <a
+                      key={`${cert.issuer}-${cred.url}-${cred.label}`}
+                      href={cred.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline text-xs font-medium px-3.5 py-2 inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 active:scale-95"
+                    >
+                      <span>{cred.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
